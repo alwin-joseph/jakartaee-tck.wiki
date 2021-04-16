@@ -22,7 +22,7 @@ Step 1 : Move all below jaxrs related files to jaxrs-api repo (at jaxrs-api) fro
 Step 2 : build the standalone TCK from the new jaxrs-api repo using jaxrs-api/jaxrs-tck/docker/build_standalonetck.sh
 
 
-Step 3 : While building the platform TCK from jakartaee-tck repo, copy the jaxrs source from jaxrs-api repo to match the current folder structure. 
+Step 3(conditional: if the platform bundle needs to have the jaxrs tests) : While building the platform TCK from jakartaee-tck repo, copy the jaxrs source from jaxrs-api repo to match the current folder structure. 
 
 
 Points to be noted:
@@ -32,6 +32,14 @@ Points to be noted:
 2.  If this approach is followed the jaxrs-tck source code in jaxrs-api project as jaxrs-api/jaxrs-tck cannot undergo serious changes(for eg move to maven) as it is still required to be copied for platform tck build/run which will continue to use old way of building and running tests unless the same changes happen in platform tck too.
 
 3.  This approach will not alter the current jaxrs tests that are run in standalone and platform TCK.  We will adhere to : "Any test in platform folder (and 2.1 platform folder) is not possible to be a part of the standalone TCK bundle and would be needed to be a part of the platform TCK" which is the current way.
+
+
+Allow platform jaxrs tests to be run outside platform TCK bundle ?
+
+- We can look for a way to run the platform jaxrs tests also using the new jaxrs tck by passing some appropriate parameter. This would mean jaxrs will not be included in the platform TCK. The jaxrs tck should be used to run the platform jaxrs tests. Is this approach acceptable?
+The advantage of this way is that we can completely isolate jaxrs tests from the jakartaee-tck repo. The downside is that we should modify the current process of platform runs stating that jaxrs tck also run for platform spec along with platform TCK.
+
+
 
 
 Need more comments & suggestions 
