@@ -1,10 +1,21 @@
 In this page I have tried to propose a feasible way of separating jaxrs tck from the jakartaee-tck repo.
 
-I have moved the required sources to [https://github.com/alwin-joseph/jaxrs-api/tree/jaxrs-tck](https://github.com/alwin-joseph/jaxrs-api/tree/jaxrs-tck), and tried building the jaxrs standalone TCK from the new repo (done step1 & step 2). It works.
 
-Step 1 : Move all below jaxrs related files to jaxrs-api repo (at jaxrs-api) from jakartaee-tck repo.
+My approach is as below : 
+* Have two separate sets of jaxrs tests - standalone jaxrs tests(those run in standalone TCK) & platform jaxrs tests(those that are run only for platform). 
+* The standalone jaxrs tests can be moved in jaxrs-api project, hence can evolve independently.  
+* The below platform jaxrs tests will continue to exist in the platform TCK (run using current JavaTest/CTS framework). 
+  * -src/com/sun/ts/tests/jaxrs/jaxrs21/platform
+  * -src/com/sun/ts/tests/jaxrs/platform
+* Change the platform certification process to include the standalone jaxrs tck run also.
 
-* -src/com/sun/ts/tests/jaxrs/
+Steps followed as of now at https://github.com/alwin-joseph/jaxrs-api/tree/jaxrs-tck/ 
+
+Step 1. Lift standalone jaxrs tests(along with the signature test) from jakartaee-tck repo and shift to jaxrs-api repo. 
+
+Below folders were moved to https://github.com/alwin-joseph/jaxrs-api/tree/jaxrs-tck/jaxrs-tck 
+* -src/com/sun/ts/tests/jaxrs/ (excluded folders mentioned later) 
+* -src/com/sun/ts/tests/signaturetest/jaxrs
 * -src/com/sun/ts/tests/common/ (common folder)
 * -src/com/sun/ts/lib/ (common folder)
 * -src/com/sun/ts/tests/servlet/common/util/Data.java (can create one exclusively for jaxrs to remove this dependency)
@@ -18,26 +29,29 @@ Step 1 : Move all below jaxrs related files to jaxrs-api repo (at jaxrs-api) fro
 * -lib/  (common folder)
 * -LICENSE.md
 * -docker/build_standalonetck.sh 
+* -internal/docs/jaxrs
+
+Below will continue to exist in the platform TCK and excluded in standalone TCK : 
+* -src/com/sun/ts/tests/jaxrs/jaxrs21/platform
+* -src/com/sun/ts/tests/jaxrs/platform
+
 
 Step 2 : build the standalone TCK from the new jaxrs-api repo using jaxrs-api/jaxrs-tck/docker/build_standalonetck.sh
 
 
-Step 3(conditional: if the platform bundle needs to have the jaxrs tests) : While building the platform TCK from jakartaee-tck repo, copy the jaxrs source from jaxrs-api repo to match the current folder structure. 
-
+I have moved the required sources to [https://github.com/alwin-joseph/jaxrs-api/tree/jaxrs-tck](https://github.com/alwin-joseph/jaxrs-api/tree/jaxrs-tck), and successfully built the jaxrs standalone TCK from the new repo.
 
 Points to be noted:
 
-1.  There are several common files and folders that were copied which is also used for other tcks. Some of those can be modified to exclusively be used for jaxrs so as to remove duplicate code. 
+1.  There are several common files and folders that were copied for standalone jaxrs tck, which is also used for other tcks. Some of those can be modified to exclusively be used for jaxrs so as to remove duplicate code. 
 
-2.  If this approach is followed the jaxrs-tck source code in jaxrs-api project as jaxrs-api/jaxrs-tck cannot undergo serious changes(for eg move to maven) as it is still required to be copied for platform tck build/run which will continue to use old way of building and running tests unless the same changes happen in platform tck too.
+2. Currently the jaxrs standalone tests at https://github.com/alwin-joseph/jaxrs-api/tree/jaxrs-tck/jaxrs-tck which is in CTS framework can be migrated to Junit/Arquillian. The evolved jaxrs tck must be used for restful spec certification. 
 
-3.  This approach will not alter the current jaxrs tests that are run in standalone and platform TCK.  We will adhere to : "Any test in platform folder (and 2.1 platform folder) is not possible to be a part of the standalone TCK bundle and would be needed to be a part of the platform TCK" which is the current way.
+3. The platform TCK will continue to have jaxrs platform tests and will be run for platform spec certification along with jaxrs standalone tck.
+
+4.  This approach will not alter the current jaxrs tests that are run in standalone and platform TCK.  We will adhere to : "Any test in platform folder (and 2.1 platform folder) is not possible to be a part of the standalone TCK bundle and would be needed to be a part of the platform TCK" which is the current way.
 
 
-Allow platform jaxrs tests to be run outside platform TCK bundle ?
-
-- We can look for a way to run the platform jaxrs tests also using the new jaxrs tck by passing some appropriate parameter. This would mean jaxrs will not be included in the platform TCK. The jaxrs tck should be used to run the platform jaxrs tests. Is this approach acceptable?
-The advantage of this way is that we can completely isolate jaxrs tests from the jakartaee-tck repo. The downside is that we should modify the current process of platform runs stating that jaxrs tck also run for platform spec along with platform TCK.
 
 
 
