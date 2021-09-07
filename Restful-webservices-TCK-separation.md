@@ -1,4 +1,6 @@
-In this page I have tried to propose a feasible way of separating jaxrs tck from the jakartaee-tck repo.
+Find the latest status of REST TCK separation in https://github.com/alwin-joseph/jaxrs-api/wiki/REST-TCK-separation-from-JakartaEE-TCK-repo
+
+In this page I have tried to propose a feasible way of separating jaxrs tck from the jakartaee-tck repo. 
 
 
 My approach is as below : 
