@@ -2,7 +2,7 @@ The wiki attempts to create some general rules and common steps that can be refe
 
 1. It is required to decide whether server like environment or container based testing is required for the standalone TCK.
 and whether archives need to be deployed to the container for testing. Arquillian is the currently accepted way for creating and deploying archives using shrinkwrap api. 
-* The initial POC PR that was used for Jakarta REST TCK migration https://github.com/jakartaee/rest/pull/1002 , wiki https://github.com/alwin-joseph/rest/wiki/REST-TCK-separation-from-JakartaEE-TCK-repo describes the migration effort. 
+* Jakarta REST TCK uses arquillian(creates serlvet container) for testing: The initial POC PR that was used for Jakarta REST TCK migration https://github.com/jakartaee/rest/pull/1002 , wiki https://github.com/alwin-joseph/rest/wiki/REST-TCK-separation-from-JakartaEE-TCK-repo describes the migration effort. 
 * If no containers are required for testing, the JSONB TCK example can be followed. PR https://github.com/eclipse-ee4j/jsonb-api/pull/276/.
 
 2. The tests in platform repository runs in different vehicles based on the property file `install/<tck>/other/vehicle.properties` for <tck>.
